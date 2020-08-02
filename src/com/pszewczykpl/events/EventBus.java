@@ -23,4 +23,8 @@ public final class EventBus implements AutoCloseable {
     public EventBus() {
         this(Executors.newFixedThreadPool(4), true);
     }
+
+    public EventBus(ExecutorService executor) {
+        this(executor, false);
+    }
 }
