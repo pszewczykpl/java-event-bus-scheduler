@@ -61,4 +61,10 @@ public final class EventBus implements AutoCloseable {
             }
         };
     }
+
+    public void onDeadEvent(EventListener listener) {
+        if (listener != null) {
+            deadEventListeners.add(listener);
+        }
+    }
 }
