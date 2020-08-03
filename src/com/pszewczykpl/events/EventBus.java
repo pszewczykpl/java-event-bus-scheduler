@@ -32,4 +32,33 @@ public final class EventBus implements AutoCloseable {
         this.executor = executor;
         this.ownsExecutor = ownsExecutor;
     }
+
+    public Subscription subscribe(String topicPattern, EventListener listener) {
+        if (topicPattern == null || topicPattern.trim().isEmpty()) {
+            throw new IllegalArgumentException("Topic pattern must not be empty");
+        }
+        if (listener == null) {
+            throw new IllegalArgumentException("Listener must not be null");
+        }
+
+        final String pattern = topicPattern.trim();
+        CopyOnWriteArrayList<EventListener> list =
+                subscribers.computeIfAbsent(pattern, k -> new CopyOnWriteArrayList<>());
+        list.add(listener);
+
+        final AtomicBoolean active = new AtomicBoolean(true);
+        return new Subscription() {
+            @Override
+            public void cancel() {
+                if (active.compareAndSet(true, false)) {
+                    list.remove(listener);
+                }
+            }
+
+            @Override
+            public boolean isActive() {
+                return active.get();
+            }
+        };
+    }
 }
