@@ -27,4 +27,9 @@ public final class EventBus implements AutoCloseable {
     public EventBus(ExecutorService executor) {
         this(executor, false);
     }
+
+    private EventBus(ExecutorService executor, boolean ownsExecutor) {
+        this.executor = executor;
+        this.ownsExecutor = ownsExecutor;
+    }
 }
