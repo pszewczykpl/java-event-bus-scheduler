@@ -67,4 +67,18 @@ public final class EventBus implements AutoCloseable {
             deadEventListeners.add(listener);
         }
     }
+
+    public int publish(Event event) {
+        List<EventListener> targets = matchListeners(event.getTopic());
+        if (targets.isEmpty()) {
+            for (EventListener deadListener : deadEventListeners) {
+                deadListener.onEvent(event);
+            }
+            return 0;
+        }
+        for (EventListener listener : targets) {
+            listener.onEvent(event);
+        }
+        return targets.size();
+    }
 }
