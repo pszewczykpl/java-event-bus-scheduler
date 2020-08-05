@@ -81,4 +81,24 @@ public final class EventBus implements AutoCloseable {
         }
         return targets.size();
     }
+
+    public CompletableFuture<Integer> publishAsync(Event event) {
+        List<EventListener> targets = matchListeners(event.getTopic());
+        if (targets.isEmpty()) {
+            return CompletableFuture.supplyAsync(() -> {
+                for (EventListener deadListener : deadEventListeners) {
+                    deadListener.onEvent(event);
+                }
+                return 0;
+            }, executor);
+        }
+
+        List<CompletableFuture<Void>> futures = new ArrayList<>(targets.size());
+        for (EventListener listener : targets) {
+            futures.add(CompletableFuture.runAsync(() -> listener.onEvent(event), executor));
+        }
+
+        return CompletableFuture.allOf(futures.toArray(new CompletableFuture[0]))
+                .thenApply(v -> targets.size());
+    }
 }
