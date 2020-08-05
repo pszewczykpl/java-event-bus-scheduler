@@ -101,4 +101,14 @@ public final class EventBus implements AutoCloseable {
         return CompletableFuture.allOf(futures.toArray(new CompletableFuture[0]))
                 .thenApply(v -> targets.size());
     }
+
+    private List<EventListener> matchListeners(String topic) {
+        List<EventListener> matched = new ArrayList<>();
+        for (Map.Entry<String, CopyOnWriteArrayList<EventListener>> entry : subscribers.entrySet()) {
+            if (matchesPattern(entry.getKey(), topic)) {
+                matched.addAll(entry.getValue());
+            }
+        }
+        return matched;
+    }
 }
