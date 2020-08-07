@@ -111,4 +111,15 @@ public final class EventBus implements AutoCloseable {
         }
         return matched;
     }
+
+    static boolean matchesPattern(String pattern, String topic) {
+        if ("*".equals(pattern) || pattern.equals(topic)) {
+            return true;
+        }
+        if (pattern.endsWith(".*")) {
+            String prefix = pattern.substring(0, pattern.length() - 1);
+            return topic.startsWith(prefix);
+        }
+        return false;
+    }
 }
