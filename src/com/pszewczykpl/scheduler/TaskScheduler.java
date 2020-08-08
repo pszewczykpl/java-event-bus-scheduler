@@ -37,4 +37,20 @@ public final class TaskScheduler implements AutoCloseable {
         jobs.put(name, job);
         return job;
     }
+
+    public ScheduledJob scheduleAtFixedRate(String name, long initialDelayMs, long periodMs, Runnable task) {
+        if (periodMs <= 0) {
+            throw new IllegalArgumentException("Period must be positive");
+        }
+        AtomicInteger counter = new AtomicInteger(0);
+        ScheduledFuture<?> future = executor.scheduleAtFixedRate(
+                wrap(name, task, counter),
+                initialDelayMs,
+                periodMs,
+                TimeUnit.MILLISECONDS
+        );
+        ScheduledJob job = new ScheduledJob(name, future, counter);
+        jobs.put(name, job);
+        return job;
+    }
 }
