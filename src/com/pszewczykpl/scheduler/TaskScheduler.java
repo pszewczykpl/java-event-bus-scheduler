@@ -29,4 +29,12 @@ public final class TaskScheduler implements AutoCloseable {
         this.executor = Executors.newScheduledThreadPool(poolSize);
         this.errorHandler = errorHandler;
     }
+
+    public ScheduledJob scheduleOnce(String name, long delayMs, Runnable task) {
+        AtomicInteger counter = new AtomicInteger(0);
+        ScheduledFuture<?> future = executor.schedule(wrap(name, task, counter), delayMs, TimeUnit.MILLISECONDS);
+        ScheduledJob job = new ScheduledJob(name, future, counter);
+        jobs.put(name, job);
+        return job;
+    }
 }
