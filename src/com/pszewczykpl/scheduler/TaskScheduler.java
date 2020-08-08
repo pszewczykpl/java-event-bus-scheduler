@@ -21,4 +21,12 @@ public final class TaskScheduler implements AutoCloseable {
     public TaskScheduler(int poolSize) {
         this(poolSize, (name, err) -> System.err.println("Job '" + name + "' failed: " + err.getMessage()));
     }
+
+    public TaskScheduler(int poolSize, BiConsumer<String, Throwable> errorHandler) {
+        if (poolSize <= 0) {
+            throw new IllegalArgumentException("Pool size must be positive");
+        }
+        this.executor = Executors.newScheduledThreadPool(poolSize);
+        this.errorHandler = errorHandler;
+    }
 }
