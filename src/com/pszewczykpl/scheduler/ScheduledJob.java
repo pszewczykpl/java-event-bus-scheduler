@@ -24,4 +24,16 @@ public final class ScheduledJob {
     public int getExecutionCount() {
         return executionCount.get();
     }
+
+    public boolean cancel() {
+        return future.cancel(false);
+    }
+
+    public boolean isCancelled() {
+        return future.isCancelled();
+    }
+
+    public boolean isDone() {
+        return future.isDone();
+    }
 }
