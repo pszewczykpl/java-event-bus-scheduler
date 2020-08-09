@@ -58,4 +58,8 @@ public final class TaskScheduler implements AutoCloseable {
         ScheduledJob job = jobs.get(name);
         return job != null && job.cancel();
     }
+
+    public Map<String, ScheduledJob> getJobs() {
+        return Collections.unmodifiableMap(jobs);
+    }
 }
