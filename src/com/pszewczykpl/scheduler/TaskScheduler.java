@@ -53,4 +53,9 @@ public final class TaskScheduler implements AutoCloseable {
         jobs.put(name, job);
         return job;
     }
+
+    public boolean cancelJob(String name) {
+        ScheduledJob job = jobs.get(name);
+        return job != null && job.cancel();
+    }
 }
