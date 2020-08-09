@@ -23,4 +23,17 @@ public final class Event {
     public String getTopic() {
         return topic;
     }
+
+    public Object getPayload() {
+        return payload;
+    }
+
+    public Instant getTimestamp() {
+        return timestamp;
+    }
+
+    @Override
+    public String toString() {
+        return "Event{topic='" + topic + "', payload=" + Objects.toString(payload) + "}";
+    }
 }
