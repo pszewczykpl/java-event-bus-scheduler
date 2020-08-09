@@ -10,10 +10,6 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/**
- * Thread-safe in-memory pub/sub EventBus supporting exact topics, prefix wildcards (e.g. "order.*"),
- * dead-event callbacks, and synchronous or asynchronous delivery.
- */
 public final class EventBus implements AutoCloseable {
     private final Map<String, CopyOnWriteArrayList<EventListener>> subscribers = new ConcurrentHashMap<>();
     private final CopyOnWriteArrayList<EventListener> deadEventListeners = new CopyOnWriteArrayList<>();
@@ -121,5 +117,12 @@ public final class EventBus implements AutoCloseable {
             return topic.startsWith(prefix);
         }
         return false;
+    }
+
+    @Override
+    public void close() {
+        if (ownsExecutor) {
+            executor.shutdown();
+        }
     }
 }
