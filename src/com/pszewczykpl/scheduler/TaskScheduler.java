@@ -62,4 +62,20 @@ public final class TaskScheduler implements AutoCloseable {
     public Map<String, ScheduledJob> getJobs() {
         return Collections.unmodifiableMap(jobs);
     }
+
+    private Runnable wrap(String name, Runnable task, AtomicInteger counter) {
+        return () -> {
+            try {
+                counter.incrementAndGet();
+                task.run();
+            } catch (Throwable t) {
+                errorHandler.accept(name, t);
+            }
+        };
+    }
+
+    @Override
+    public void close() {
+        executor.shutdownNow();
+    }
 }
