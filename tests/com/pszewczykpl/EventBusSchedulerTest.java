@@ -24,4 +24,10 @@ public final class EventBusSchedulerTest {
             throw new AssertionError(label + " - expected: " + expected + ", actual: " + actual);
         }
     }
+
+    private static void assertTrue(boolean cond, String label) {
+        if (!cond) {
+            throw new AssertionError(label + " - expected true");
+        }
+    }
 }
