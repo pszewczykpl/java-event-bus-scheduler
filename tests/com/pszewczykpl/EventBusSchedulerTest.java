@@ -41,4 +41,9 @@ public final class EventBusSchedulerTest {
             System.out.println("[FAIL] " + name + ": " + t.getMessage());
         }
     }
+
+    @FunctionalInterface
+    private interface ThrowingRunnable {
+        void run() throws Exception;
+    }
 }
