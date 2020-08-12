@@ -30,4 +30,15 @@ public final class EventBusSchedulerTest {
             throw new AssertionError(label + " - expected true");
         }
     }
+
+    private static void run(String name, ThrowingRunnable fn) {
+        try {
+            fn.run();
+            passed++;
+            System.out.println("[PASS] " + name);
+        } catch (Throwable t) {
+            failed++;
+            System.out.println("[FAIL] " + name + ": " + t.getMessage());
+        }
+    }
 }
